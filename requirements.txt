@@ -1,0 +1,15 @@
+# Core SDV library (includes sdmetrics as a dependency)
+sdv>=1.0.0
+
+# Data handling
+pandas>=1.5.0
+numpy>=1.23.0
+
+# Visualization
+plotly>=5.0.0
+
+# Configuration
+pyyaml>=6.0
+
+# Testing
+pytest>=7.0.0

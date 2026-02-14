@@ -1,0 +1,60 @@
+# Default configuration for SDV Data Quality Evaluation
+#
+# This file defines the default parameters for evaluating synthetic data quality.
+
+# Data source configuration
+data:
+  # Modality: "single_table", "multi_table", or "sequential"
+  modality: "single_table"
+  # Demo dataset name (from SDV's public S3 bucket)
+  dataset_name: "fake_hotel_guests"
+  # Number of synthetic rows to generate for evaluation
+  num_synthetic_rows: 500
+
+# Synthesizer configuration (used to generate synthetic data for evaluation)
+synthesizer:
+  # Synthesizer type: "GaussianCopula", "CTGAN", "TVAE", "CopulaGAN"
+  type: "GaussianCopula"
+
+# Quality report configuration
+quality_report:
+  # Whether to print progress and summary during report generation
+  verbose: true
+
+# Diagnostic report configuration
+diagnostic_report:
+  # Whether to print progress and summary during report generation
+  verbose: true
+
+# Visualization configuration
+visualization:
+  # Columns to visualize (null = auto-select based on sdtype)
+  column_names: null
+  # Column pairs to visualize (null = auto-select)
+  column_pairs: null
+  # Plot type override (null = auto-detect from column sdtype)
+  # Options for column plots: "bar", "distplot"
+  # Options for pair plots: "scatter", "heatmap", "box", "violin"
+  plot_type: null
+  # Sample size for pair plots (null = use all data)
+  sample_size: null
+  # Output directory for saved plots
+  output_dir: "output/plots"
+
+# Multi-table specific configuration
+multi_table:
+  # Cardinality analysis settings
+  cardinality:
+    # Parent-child relationships to analyze (null = auto-detect from metadata)
+    relationships: null
+    # Plot type for cardinality: "bar" or "distplot"
+    plot_type: "bar"
+
+# Output configuration
+output:
+  # Directory for saved reports
+  report_dir: "output/reports"
+  # Save reports as pickle files
+  save_reports: true
+  # Export report details to CSV
+  export_csv: true
